@@ -215,10 +215,8 @@ export default function Home() {
                   </div>
                 ))}
                 {shifts.length > 5 && (
-                  <Link href="/roster">
-                    <a className="block text-center text-sm text-orange-600 hover:text-orange-700 font-medium mt-2">
-                      查看全部 {shifts.length} 個班次 →
-                    </a>
+                  <Link href="/roster" className="block text-center text-sm text-orange-600 hover:text-orange-700 font-medium mt-2">
+                    查看全部 {shifts.length} 個班次 →
                   </Link>
                 )}
               </div>
@@ -226,10 +224,8 @@ export default function Home() {
               <div className="text-center py-8">
                 <Calendar className="mx-auto text-slate-300 mb-3" size={48} />
                 <p className="text-slate-500">今日沒有排班</p>
-                <Link href="/roster">
-                  <a className="inline-block mt-3 text-sm text-orange-600 hover:text-orange-700 font-medium">
-                    前往排更 →
-                  </a>
+                <Link href="/roster" className="inline-block mt-3 text-sm text-orange-600 hover:text-orange-700 font-medium">
+                  前往排更 →
                 </Link>
               </div>
             )}
@@ -270,10 +266,8 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
-                <Link href="/announcements">
-                  <a className="block text-center text-sm text-orange-600 hover:text-orange-700 font-medium mt-2">
-                    查看所有公告 →
-                  </a>
+                <Link href="/announcements" className="block text-center text-sm text-orange-600 hover:text-orange-700 font-medium mt-2">
+                  查看所有公告 →
                 </Link>
               </div>
             ) : (
@@ -299,10 +293,8 @@ export default function Home() {
             <p className="text-amber-800 mb-3">
               有 {lowStockItems} 項食材庫存不足,請及時補貨
             </p>
-            <Link href="/inventory">
-              <a className="inline-block px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors font-medium">
-                前往查看 →
-              </a>
+            <Link href="/inventory" className="inline-block px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors font-medium">
+              前往查看 →
             </Link>
           </CardContent>
         </Card>
@@ -315,32 +307,26 @@ export default function Home() {
         </CardHeader>
         <CardContent>
           <div className="grid gap-3 md:grid-cols-3">
-            <Link href="/roster">
-              <a className="flex items-center space-x-3 p-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl hover:shadow-lg transition-all">
-                <Calendar size={24} />
-                <div>
-                  <p className="font-bold">排更管理</p>
-                  <p className="text-xs text-orange-100">管理員工班次</p>
-                </div>
-              </a>
+            <Link href="/roster" className="flex items-center space-x-3 p-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl hover:shadow-lg transition-all">
+              <Calendar size={24} />
+              <div>
+                <p className="font-bold">排更管理</p>
+                <p className="text-xs text-orange-100">管理員工班次</p>
+              </div>
             </Link>
-            <Link href="/payroll">
-              <a className="flex items-center space-x-3 p-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl hover:shadow-lg transition-all">
-                <DollarSign size={24} />
-                <div>
-                  <p className="font-bold">薪酬管理</p>
-                  <p className="text-xs text-green-100">查看薪酬記錄</p>
-                </div>
-              </a>
+            <Link href="/payroll" className="flex items-center space-x-3 p-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl hover:shadow-lg transition-all">
+              <DollarSign size={24} />
+              <div>
+                <p className="font-bold">薪酬管理</p>
+                <p className="text-xs text-green-100">查看薪酬記錄</p>
+              </div>
             </Link>
-            <Link href="/inventory">
-              <a className="flex items-center space-x-3 p-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl hover:shadow-lg transition-all">
-                <Package size={24} />
-                <div>
-                  <p className="font-bold">食材管理</p>
-                  <p className="text-xs text-blue-100">管理庫存</p>
-                </div>
-              </a>
+            <Link href="/inventory" className="flex items-center space-x-3 p-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl hover:shadow-lg transition-all">
+              <Package size={24} />
+              <div>
+                <p className="font-bold">食材管理</p>
+                <p className="text-xs text-blue-100">管理庫存</p>
+              </div>
             </Link>
           </div>
         </CardContent>
