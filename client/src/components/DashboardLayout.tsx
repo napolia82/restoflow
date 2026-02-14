@@ -21,15 +21,20 @@ import {
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Users, Calendar, DollarSign, Package, TrendingUp, Bell } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+  { icon: LayoutDashboard, label: "主頁", path: "/" },
+  { icon: Calendar, label: "排更管理", path: "/roster" },
+  { icon: DollarSign, label: "薪酬管理", path: "/payroll" },
+  { icon: Package, label: "食材管理", path: "/inventory" },
+  { icon: TrendingUp, label: "財務報表", path: "/reports" },
+  { icon: Bell, label: "公告管理", path: "/announcements" },
+  { icon: Users, label: "員工管理", path: "/employees" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
