@@ -7,6 +7,33 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
+import { setupOfflineInterceptor } from "./hooks/useOfflineSync";
+
+// 設置離線攔截器
+setupOfflineInterceptor();
+
+// 註冊 Service Worker (用於 PWA 離線支援)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/service-worker.js', { scope: '/' })
+      .then((registration) => {
+        console.log('[PWA] Service Worker registered:', registration);
+      })
+      .catch((error) => {
+        console.error('[PWA] Service Worker registration failed:', error);
+      });
+  });
+}
+
+// 監聽網絡狀態
+window.addEventListener('online', () => {
+  console.log('[PWA] Back online');
+});
+
+window.addEventListener('offline', () => {
+  console.log('[PWA] Offline');
+});
 
 const queryClient = new QueryClient();
 
@@ -52,7 +79,13 @@ const trpcClient = trpc.createClient({
   ],
 });
 
-createRoot(document.getElementById("root")!).render(
+// 確保 DOM 已準備好
+const root = document.getElementById("root");
+if (!root) {
+  throw new Error('Root element not found');
+}
+
+createRoot(root).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>
       <App />
